@@ -1,5 +1,7 @@
 import type { ConnectionService } from "./ConnectionService";
 import { WebSocketService } from "./WebSocketService";
+import {postToastNotification} from "../components/Notifications/ToastNotificationCenter";
+import {BluetoothService} from "./BluetoothService";
 // import { BluetoothService } from "./BluetoothService";
 
 export type ConnectionType = "websocket" | "bluetooth";
@@ -9,6 +11,13 @@ let connectionType: ConnectionType = "websocket";
 export function setConnectionType( type: ConnectionType) {
     connectionType = type;
     console.log(type)
+    postToastNotification({
+        type: "success",
+        message: "Connection Type changed Successfully",
+        duration: 3000,
+        title: "Connection Change",
+        id: "connection-type-change-success",
+    })
 }
 
 export function getConnectionType(): ConnectionType {
@@ -22,6 +31,6 @@ export function createConnection(): ConnectionService {
 
         case "bluetooth":
             // return new BluetoothService();
-            return new WebSocketService("bluetooth");
+            return new BluetoothService();
     }
 }

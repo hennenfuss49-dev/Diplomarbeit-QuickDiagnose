@@ -1,5 +1,6 @@
 import type { DataMessage } from "./types";
 import { ConnectionService } from "./ConnectionService";
+import {postToastNotification} from "../components/Notifications/ToastNotificationCenter";
 
 export class WebSocketService implements ConnectionService {
 
@@ -35,6 +36,14 @@ export class WebSocketService implements ConnectionService {
         this.ws.onopen = () => {
             console.log("WebSocket connected");
             this.notifyConnectionChange(true);
+
+            postToastNotification({
+                type: "success",
+                message: "Connected successfully via WebSocket!",
+                duration: 3000,
+                title: "Connected",
+                id: "connection-success",
+            })
         };
 
         this.ws.onmessage = (event: MessageEvent) => {
