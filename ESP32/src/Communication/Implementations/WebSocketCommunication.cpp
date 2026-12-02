@@ -38,7 +38,7 @@ void WebSocketCommunication::loop() {
 }
 
 bool WebSocketCommunication::send(const DataPointLiveData &datapoint) {
-    if (!connected()) {
+    if (!connected() && !bluetooth.connected()) {
         return false;
     }
 
@@ -48,12 +48,11 @@ bool WebSocketCommunication::send(const DataPointLiveData &datapoint) {
     jsonPoint["value"] = datapoint.value;
     jsonPoint["unit"] = datapoint.unit;
 
-    ws.textAll(JSON.stringify(jsonPoint));
-    return true;
+    return send(JSON.stringify(jsonPoint));
 }
 
 bool WebSocketCommunication::send(const DataPointErrorCodes &datapoint) {
-    if (!connected()) {
+    if (!connected() && !bluetooth.connected()) {
         return false;
     }
 
@@ -64,24 +63,21 @@ bool WebSocketCommunication::send(const DataPointErrorCodes &datapoint) {
     jsonPoint["state"] = datapoint.state;
     jsonPoint["timestamp"] = datapoint.timestamp;
 
-    ws.textAll(JSON.stringify(jsonPoint));
-    return true;
+    return send(JSON.stringify(jsonPoint));
 }
 
 bool WebSocketCommunication::send(const String &message) {
-    if (!connected()) {
-        return false;
+    const bool websocketConnected = connected();
+    if (websocketConnected) {
+        ws.textAll(message);
     }
-
-    ws.textAll(message);
-    return true;
+    const bool sentByBluetooth = bluetooth.send(message);
+    return websocketConnected || sentByBluetooth;
 }
 
 
 bool WebSocketCommunication::send(const DataSet &dataset) {
-    const bool websocketConnected = connected();
-    const bool bluetoothConnected = bluetooth.connected();
-    if (!websocketConnected && !bluetoothConnected) {
+    if (!connected() && !bluetooth.connected()) {
         return false;
     }
 
@@ -128,11 +124,7 @@ bool WebSocketCommunication::send(const DataSet &dataset) {
 
     String json = JSON.stringify(root);
 
-    if (websocketConnected) {
-        ws.textAll(json);
-    }
-    const bool sentByBluetooth = bluetoothConnected && bluetooth.send(json);
-    return websocketConnected || sentByBluetooth;
+    return send(json);
 }
 
 

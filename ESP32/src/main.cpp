@@ -576,6 +576,7 @@ void setup()
       Serial.println("TX / RX / GND kontrollieren.");
 
       while (true) {
+        communication.loop();
         delay(1000);
       }
     }
