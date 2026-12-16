@@ -1,9 +1,11 @@
+import { lookupReport, Section } from "./OBDexService";
 
 import { pdf } from "@react-pdf/renderer";
 import { DiagnosisReport} from "../components/DiagnosisReport";
 import type { DataPoint, DataSet } from "./types";
 
 export interface ReportOptions {
+    sections?: readonly Section[];
     title?: string;
     filename?: string;
 
@@ -38,10 +40,17 @@ export class PDFReportService {
             });
         }
 
+        const codes = reportDatasets
+            .filter(dataset => dataset.name === "error_codes")
+            .flatMap(dataset => dataset.datapoints.map(point =>
+                typeof point.code === "string" ? point.code : ""));
+        const details = await lookupReport(codes, options.sections ?? []);
+
         // Generate PDF
         const blob = await pdf(
             <DiagnosisReport
                 title={title}
+                details={details}
                 datasets={reportDatasets}
             />
         ).toBlob();

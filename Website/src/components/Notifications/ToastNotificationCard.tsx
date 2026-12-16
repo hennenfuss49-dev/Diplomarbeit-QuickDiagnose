@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n";
 // styles
 import './ToastNotificationCard.css'
 import successIcon from '../../assets/img/notifications/success_icon.svg'
@@ -18,6 +19,7 @@ type ToastNotificationCardProps = {
 }
 
 export const ToastNotificationCard = ({toastNotification}: ToastNotificationCardProps) => {
+    const { t } = useLanguage();
     let icon;
 
     switch (toastNotification.type) {
@@ -40,11 +42,11 @@ export const ToastNotificationCard = ({toastNotification}: ToastNotificationCard
             animationDuration: `${toastNotification.duration ?? 4000}ms`,
         }}>
             <div className="toastType">
-                <img src={icon} alt="success"/>
+                <img src={icon} alt=""/>
             </div>
             <div className="toastContent">
-                <span className="toastTitle">{toastNotification.title}</span>
-                <span className="toastMessage">{toastNotification.message}</span>
+                <span className="toastTitle">{t(toastNotification.title)}</span>
+                <span className="toastMessage">{t(toastNotification.message)}</span>
             </div>
         </div>
     );

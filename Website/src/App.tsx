@@ -13,6 +13,7 @@ import React from 'react';
 import './App.css';
 import {Sidebar} from "./components/Sidebar";
 import {ToastNotificationCenter} from "./components/Notifications/ToastNotificationCenter";
+import {ErrorCodeDetailPage} from "./pages/errorCodes/ErrorCodeDetailPage";
 
 function App() {
 
@@ -27,6 +28,7 @@ function App() {
             <Route path="/history" element={<History/>}/>
             <Route path="/liveData" element={<LiveData />} />
             <Route path="/Settings" element={<Settings/>} />
+            <Route path="/errorCodes/:code" element={<ErrorCodeDetailPage />}/>
           </Routes>
         </div>
       </BrowserRouter>

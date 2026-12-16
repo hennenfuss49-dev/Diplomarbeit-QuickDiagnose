@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n";
 
 import "./NumberRangeDisplay.css";
 import { useVehicleData } from "../../context/DataContext";
@@ -51,6 +52,7 @@ export const NumberRangeDisplay = ({
                                        valueKey = "value",
                                        unitKey = "unit"
                                    }: NumberRangeDisplayProps) => {
+    const { t } = useLanguage();
 
     const { datasets } = useVehicleData();
 
@@ -91,7 +93,7 @@ export const NumberRangeDisplay = ({
             </div>
 
             <div className="unit">
-                {displayValue(rawUnit)}
+                {t(displayValue(rawUnit))}
             </div>
 
             <div className="rangeDisplay">

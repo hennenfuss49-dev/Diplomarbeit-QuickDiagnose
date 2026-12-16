@@ -8,6 +8,8 @@
 }
 
 .listItem {
+    color: inherit;
+    text-decoration: none;
     display: flex;
     justify-content: space-between;
     min-width: 80%;
@@ -25,6 +27,7 @@
 }
 
 .listContainer ul {
+    list-style: none;
     overflow-y: auto;
 
     margin: 0;

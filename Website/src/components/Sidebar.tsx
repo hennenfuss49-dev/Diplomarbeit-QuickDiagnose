@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n";
 // styles
 import './Sidebar.css'
 import {NavLink} from "react-router-dom";
@@ -9,6 +10,7 @@ import SettingsIcon from '../assets/img/settings_icon.svg'
 
 
 export const Sidebar = () => {
+    const { t } = useLanguage();
     return (
         <div className="sidebar">
             <div className="sidebar-content">
@@ -28,25 +30,25 @@ export const Sidebar = () => {
                         <li>
                             <NavLink to="/" className="sidebarBtn">
                                 <img src={DashboardIcon}/>
-                                <span>Dashboard</span>
+                                <span>{t("Dashboard")}</span>
                             </NavLink>
                         </li>
                         <li>
                             <NavLink to="/liveData" className="sidebarBtn">
                                 <img src={LiveDataIcon}/>
-                                <span>Live Data</span>
+                                <span>{t("Live Data")}</span>
                             </NavLink>
                         </li>
                         <li>
                             <NavLink to="/history" className="sidebarBtn">
                                 <img src={HistoryIcon}/>
-                                <span>History</span>
+                                <span>{t("History")}</span>
                             </NavLink>
                         </li>
                         <li>
                             <NavLink to="/errorCodes" className="sidebarBtn">
                                 <img src={ErrorIcon}/>
-                                <span>Error Codes (DTC)</span>
+                                <span>{t("Error Codes (DTC)")}</span>
                             </NavLink>
                         </li>
                     </ul>
@@ -59,7 +61,7 @@ export const Sidebar = () => {
                         <li>
                             <NavLink to="/settings" className="sidebarBtn">
                                 <img src={SettingsIcon}/>
-                                <span>Settings</span>
+                                <span>{t("Settings")}</span>
                             </NavLink>
                         </li>
                     </ul>

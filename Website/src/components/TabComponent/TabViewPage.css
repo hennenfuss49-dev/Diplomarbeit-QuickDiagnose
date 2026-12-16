@@ -6,7 +6,7 @@
 
 .tabViewPageTitle {
     align-self: start;
-    font-size: 2.5em;
+    font-size: 2em;
 
 }
 
@@ -17,7 +17,11 @@
 .tabViewPageEntry {
   display: flex;
   justify-content: space-between;
-  font-size: 1.5em;
+  font-size: 1em;
+}
+
+.tabViewPageEntry > select {
+    width: 10em;
 }
 
 .tabViewContainer {

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n";
 //styles
 import './Dashboard.css'
 import {NumberRangeDisplay} from "../../components/DataDisplays/NumberRangeDisplay";
@@ -12,8 +13,7 @@ import FilterIcon from '../../assets/img/filter_icon.svg';
 import SettingsIcon from '../../assets/img/settings_icon.svg';
 import React, {useState} from "react";
 import {useVehicleData} from "../../context/DataContext";
-import {PDFReportService} from "../../Services/PDFReportService";
-import {DataSet} from "../../Services/types";
+import {ModalView} from "../../components/ModalView";
 
 
 const initialCards = [
@@ -111,11 +111,13 @@ const initialCards = [
 ];
 
 export const Dashboard = () => {
+    const { t } = useLanguage();
     const [displayOpen, setDisplayOpen] = useState(false);
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [cards, setCards] = useState(initialCards);
     const [draggedId, setDraggedId] = useState<string | null>(null);
     const [displayMode, setDisplayMode] = useState<"grid" | "list">("grid");
+    const [displayModal, setDisplayModal] = useState<boolean>(false);
     const { datasets, isConnected, connectService, disconnectService } = useVehicleData();
 
     const handleDragStart = (id: string, e: React.DragEvent) => {
@@ -173,30 +175,6 @@ export const Dashboard = () => {
     };
 
 
-    async function generatePdfReport() {
-        try {
-            const reportDatasets: DataSet[] =
-                Object.entries(datasets).map(
-                    ([name, datapoints]) => ({
-                        type: "dataset",
-                        name,
-                        datapoints
-                    })
-                );
-
-            console.log("PDF datasets:", reportDatasets);
-
-            await PDFReportService.generateReport({
-                title: "QuickDiagnose - Vehicle Report",
-                filename: "Vehicle_Diagnosis.pdf",
-                datasets: reportDatasets
-            });
-
-        } catch (error) {
-            console.error("PDF generation failed:", error);
-        }
-    }
-
     return (
         <div className="dashboard">
             <div className="dashboard-topBar">
@@ -225,14 +203,14 @@ export const Dashboard = () => {
                                         className={`displayAsGrid ${displayMode === "grid" ? "selected" : ""}`}
                                         onClick={() => setDisplayMode("grid")}
                                     >
-                                        Grid
+                                        {t("Grid")}
                                     </button>
 
                                     <button
                                         className={`displayAsList ${displayMode === "list" ? "selected" : ""}`}
                                         onClick={() => setDisplayMode("list")}
                                     >
-                                        List
+                                        {t("List")}
                                     </button>
                                 </div>
 
@@ -241,7 +219,7 @@ export const Dashboard = () => {
                                         <input           type="checkbox"
                                                          checked={card.isVisible}
                                                          onChange={() => toggleCard(index)}/>
-                                        {card.title}
+                                        {t(card.title)}
                                     </label>
                                 ))}
                             </div>
@@ -253,33 +231,36 @@ export const Dashboard = () => {
                             onClick={() => setSettingsOpen(!settingsOpen)}
                         >
                             <img src={SettingsIcon} alt="" />
-                            Settings
+                            {t("Settings")}
                         </button>
 
                         {settingsOpen && (
                             <div className="actionButtonContent filterContent">
-                                <h4>Settings</h4>
+                                <h4>{t("Settings")}</h4>
                             </div>
                         )}
                     </div>
                 </div>
 
                 <div className="right">
-                    <button className="actionButton" onClick={generatePdfReport}>
-                        <span className="search-icon">⌕</span>
-                        <span >Print Report</span>
+                    <button className="actionButton" onClick={() => setDisplayModal(!displayModal)}>
+                        <span >{t("Export PDF")}</span>
                     </button>
                     <button className="actionButton" onClick={isConnected ? disconnectService : connectService}>
                         <div className={!isConnected ? "statusDisconnected" : "statusConnected"}></div>
-                        {isConnected ? "Disconnect" : "Connect"}
+                        {t(isConnected ? "Disconnect" : "Connect")}
                     </button>
                     <div className="searchbar">
                         <span className="search-icon">⌕</span>
-                        <input type="text" placeholder="Search Dashboard"/>
+                        <input type="text" placeholder={t("Search Dashboard")}/>
                     </div>
                 </div>
 
             </div>
+            {displayModal && (
+                <ModalView datasets={datasets} onClose={() => setDisplayModal(false)} />
+            )}
+
             <div className={`dashboard-content ${displayMode === "list" ? "list" : "grid"}`}>
                 {cards.map((card) => {
                     if (!card.isVisible) return null;
@@ -301,7 +282,7 @@ export const Dashboard = () => {
                                     : undefined
                             }
                         >
-                            <Card title={card.title}>{card.content}</Card>
+                            <Card title={t(card.title)}>{card.content}</Card>
                         </div>
                     );
                 })}

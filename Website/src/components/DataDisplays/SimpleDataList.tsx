@@ -1,3 +1,4 @@
+import { useLanguage } from "../../i18n";
 import "./SimpleDataList.css";
 import { displayValue } from "../../Services/DataUtils";
 import type { DataSet } from "../../Services/types";
@@ -16,6 +17,7 @@ export const SimpleDataList = ({
                                    valueKey,
                                    unitKey
                                }: SimpleDataListProps) => {
+    const { t } = useLanguage();
 
     const datapoints = dataset.datapoints ?? [];
 
@@ -53,12 +55,12 @@ export const SimpleDataList = ({
                         className="simpleListItem"
                         key={index}
                     >
-                        <span>{displayValue(label)}</span>
+                        <span>{t(displayValue(label))}</span>
 
                         <span>
                             {displayValue(value)}
                             {unit !== undefined && unit !== null
-                                ? ` ${displayValue(unit)}`
+                                ? ` ${t(displayValue(unit))}`
                                 : ""}
                         </span>
                     </li>
