@@ -1,0 +1,46 @@
+.errorDetail {
+    height: 100%;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    padding-inline: .25rem .75rem;
+    line-height: 1.5;
+    --detail-accent: #80baff;
+}
+
+:root[data-theme="light"] .errorDetail {
+    --detail-accent: #1559af;
+}
+
+.errorDetail header { margin: .5rem 0 1.5rem; }
+.errorDetail h1 { font-size: clamp(1.3rem, 2vw, 2rem); margin: .65rem 0; }
+.errorDetail a, .errorDetail code { color: var(--detail-accent); }
+.errorDetail code { margin-right: .5rem; }
+.errorDetail header span, .errorDetail td span { text-transform: capitalize; }
+.errorDetail .dropDown { margin-bottom: .75rem; }
+.errorDetail .dropDownTitle { font-size: 1rem; margin: .9rem 0; }
+.errorDetail .dropDownContent { font-size: .95rem; }
+.errorDetail ul { padding-left: 1.3rem; }
+.errorDetail li { margin-bottom: .4rem; }
+.errorDetail dl, .errorDetail table { margin: 0 0 .75rem; }
+.errorDetail dl div, .errorDetail nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .65rem 0;
+}
+.errorDetail dl div { justify-content: space-between; border-top: 1px solid var(--border-color); }
+.errorDetail dd { margin: 0; font-weight: 600; }
+.errorDetail table { width: 100%; border-collapse: collapse; text-align: left; }
+.errorDetail :is(td, th) { padding: .6rem 0; border-top: 1px solid var(--border-color); }
+.errorDetail :is(td, th):last-child { text-align: right; width: 7rem; }
+.errorDetail nav a, .errorDetail td span {
+    display: inline-block;
+    background: var(--button-bg-color);
+    padding: .25rem .65rem;
+    border-radius: .5rem;
+    text-decoration: none;
+}
+.errorDetail nav a:hover { text-decoration: underline; }
+.errorDetail .high { background: #782f21; color: #ffe4d7; }
+.errorDetail .medium { background: #604707; color: #ffeda9; }
+.errorDetail .low { background: #07600b; color: #a9ffb7; }

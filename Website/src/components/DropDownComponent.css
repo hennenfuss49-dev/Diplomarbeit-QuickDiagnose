@@ -1,0 +1,67 @@
+.dropDown {
+    border: 2px solid;
+    border-color: var(--border-color);
+    border-radius: 1em;
+    background-color: var(--bg-color);
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-top: .2em;
+}
+
+.dropDownHeader {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dropDownButton {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.dropDownButton img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    transition: transform 240ms ease-in-out;
+}
+
+.dropDownButton[aria-expanded="true"] img {
+    transform: rotate(180deg);
+}
+
+.dropDownPanel {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 240ms ease-in-out, opacity 180ms ease;
+}
+
+.dropDownPanel[inert] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+.dropDownContent {
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: .2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dropDownPanel,
+    .dropDownButton img {
+        transition: none;
+    }
+}
+
+:root[data-theme="light"] .dropDownButton img {
+    filter: invert(1);
+}

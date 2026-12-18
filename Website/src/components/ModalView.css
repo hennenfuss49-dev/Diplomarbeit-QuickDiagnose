@@ -1,0 +1,57 @@
+.reportDialog {
+    width: min(30rem, 92vw);
+    max-height: 90dvh;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--bg-color);
+    color: var(--text-primary);
+    box-shadow: 0 24px 80px #0006;
+    font-size: 1rem;
+}
+.reportDialog[open] { display: flex; flex-direction: column; }
+.reportDialog::backdrop { background: #0009; backdrop-filter: blur(5px); }
+.reportDialog header, .reportDialog footer {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem 1.35rem;
+}
+.reportDialog header { justify-content: space-between; border-bottom: 1px solid var(--border-color); }
+.reportDialog h2 { font-size: 1.25rem; margin: 0; }
+.reportDialog .reportBody { overflow: auto; padding: 1.25rem; }
+.reportDialog fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.reportDialog fieldset + fieldset { margin-top: 1.35rem; }
+.reportDialog legend { font-weight: 600; margin-bottom: .5rem; }
+.reportDialog label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .65rem .8rem;
+    margin: .25rem 0;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: .5em;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.reportDialog label:has(:checked) { background: var(--button-bg-color); }
+.reportDialog label:hover { border-color: var(--text-secondary); }
+.reportDialog input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--text-primary); }
+.reportDialog :focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.reportDialog small { margin-left: auto; font-variant-numeric: tabular-nums; }
+.reportDialog p { font-size: .88rem; line-height: 1.5; margin: .4rem 0 0; opacity: .85; }
+.reportDialog footer { justify-content: flex-end; border-top: 1px solid var(--border-color); flex-wrap: wrap; }
+.reportDialog button {
+    background: transparent;
+    color: inherit;
+    border: 1px solid var(--border-color);
+    padding: .7rem 1rem;
+    border-radius: .5em;
+    cursor: pointer;
+    font: inherit;
+}
+.reportDialog header button { font-size: 1.4rem; padding: .25rem .65rem; }
+.reportDialog footer button:last-child { background: var(--button-bg-color); font-weight: 600; }
+.reportDialog button:disabled { opacity: .55; cursor: default; }
+.reportDialog button:enabled:hover { background: var(--button-bg-color); border-color: var(--text-secondary); }
